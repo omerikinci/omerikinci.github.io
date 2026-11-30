@@ -1,18 +1,22 @@
 ﻿const sections = document.querySelectorAll(".reveal");
 
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("reveal-visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.16 }
-);
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("reveal-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0, rootMargin: "0px 0px -24px 0px" }
+  );
 
-sections.forEach((section) => observer.observe(section));
+  sections.forEach((section) => observer.observe(section));
+} else {
+  sections.forEach((section) => section.classList.add("reveal-visible"));
+}
 
 const galleries = Array.from(document.querySelectorAll(".gallery"));
 const galleryGroups = galleries.map((gallery, groupIndex) => {
@@ -112,7 +116,7 @@ function updateLightboxView() {
   resetLightboxZoom();
 
   lightboxImage.src = fullSrc;
-  lightboxImage.alt = active.alt || "Proje gorseli";
+  lightboxImage.alt = active.alt || (document.documentElement.lang === "en" ? "Project image" : "Proje görseli");
   lightboxCaption.textContent = active.alt || "";
   lightboxCounter.textContent = `${lightboxState.index + 1} / ${group.length}`;
 
@@ -164,8 +168,7 @@ document.addEventListener("click", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (!(event.target instanceof Element)) return;
-  const img = event.target.closest(".gallery img");
+  const img = event.target instanceof Element ? event.target.closest(".gallery img") : null;
   if (img && (event.key === "Enter" || event.key === " ")) {
     event.preventDefault();
     openLightbox(Number(img.dataset.gallery), Number(img.dataset.index), img);
@@ -313,6 +316,7 @@ projectCards.forEach((card) => {
   });
 
   card.addEventListener("keydown", (event) => {
+    if (event.target !== card) return;
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       openProjectPage(card);

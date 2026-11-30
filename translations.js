@@ -63,7 +63,16 @@ const siteTranslations = {
       ],
       attrs: [
         { selector: ".project-video-embed", attr: "title", text: { tr: "Kör Yük Proje Videosu", en: "Dummy Load Project Video" } },
-        { selector: ".footer-links", attr: "aria-label", text: { tr: "Bağlantılar", en: "Links" } }
+        { selector: ".footer-links", attr: "aria-label", text: { tr: "Bağlantılar", en: "Links" } },
+        { selector: ".project-list > article:nth-of-type(1) .gallery", attr: "aria-label", text: { tr: "Elektronik kör yük görselleri", en: "Electronic dummy load images" } },
+        { selector: 'img[src$="/v1-case-front-latest.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük V1 yeni kasa ön görünüm", en: "Electronic dummy load V1 new enclosure front view" } },
+        { selector: 'img[src$="/v1-scope-test-3.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük V1 test görüntüsü", en: "Electronic dummy load V1 test view" } },
+        { selector: 'img[src$="/v1-pcb-design-2.png"]', attr: "alt", text: { tr: "Elektronik kör yük V1 PCB tasarım ekranı", en: "Electronic dummy load V1 PCB design view" } },
+        { selector: 'img[src$="/v1-pcb-design-3.png"]', attr: "alt", text: { tr: "Elektronik kör yük V1 PCB yerleşim ekranı", en: "Electronic dummy load V1 PCB layout view" } },
+        { selector: 'img[src$="/scoperec-logo.png"]', attr: "alt", text: { tr: "ScopeRec logosu", en: "ScopeRec logo" } },
+        { selector: 'img[src$="/esc-assembly-front.jpg"]', attr: "alt", text: { tr: "ESC montaj ön görünüm", en: "ESC assembly front view" } },
+        { selector: 'img[src$="/ebike-bms-layout.jpg"]', attr: "alt", text: { tr: "E-Bike batarya kaplanmış paket görünümü", en: "E-bike battery wrapped pack view" } },
+        { selector: 'img[src$="/rc-car-body-front.jpg"]', attr: "alt", text: { tr: "RC car ön görünüm", en: "RC car front view" } }
       ]
     },
     "electronic-dummy-load": {
@@ -108,7 +117,48 @@ const siteTranslations = {
         { selector: ".project-gallery-section .gallery-group:nth-of-type(5) h3", text: { tr: "Prototip Cihaz", en: "Prototype Device" } }
       ],
       attrs: [
-        { selector: ".project-video-embed", attr: "title", text: { tr: "Kör Yük Proje Videosu", en: "Dummy Load Project Video" } }
+        { selector: ".project-video-embed", attr: "title", text: { tr: "Kör Yük Proje Videosu", en: "Dummy Load Project Video" } },
+        { selector: ".project-gallery-section .gallery-group:nth-of-type(1) .gallery", attr: "aria-label", text: { tr: "Elektronik kör yük V1 PCB fotoğrafları", en: "Electronic dummy load V1 PCB photos" } },
+        { selector: 'img[src$="/v1-pcb-top-landscape.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük V1 PCB üst yüzey montajı", en: "Electronic dummy load V1 PCB top surface assembly" } },
+        { selector: 'img[src$="/v1-pcb-bottom-landscape.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük V1 PCB alt yüzey montajı", en: "Electronic dummy load V1 PCB bottom surface assembly" } },
+        { selector: 'img[src$="/v1-pcb-assembly-3.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük V1 PCB montajı üçüncü görünüm", en: "Electronic dummy load V1 PCB assembly third view" } },
+        { selector: 'img[src$="/v1-pcb-test-1-landscape.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük V1 PCB test bağlantısı birinci görünüm", en: "Electronic dummy load V1 PCB test wiring first view" } },
+        { selector: 'img[src$="/v1-pcb-test-2-landscape.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük V1 PCB test bağlantısı ikinci görünüm", en: "Electronic dummy load V1 PCB test wiring second view" } },
+        { selector: 'img[src$="/v1-pcb-design-1.png"]', attr: "alt", text: { tr: "Elektronik kör yük V1 PCB tasarım ekranı birinci görünüm", en: "Electronic dummy load V1 PCB design view 1" } },
+        { selector: 'img[src$="/v1-pcb-design-2.png"]', attr: "alt", text: { tr: "Elektronik kör yük V1 PCB tasarım ekranı ikinci görünüm", en: "Electronic dummy load V1 PCB design view 2" } },
+        { selector: 'img[src$="/v1-pcb-design-3.png"]', attr: "alt", text: { tr: "Elektronik kör yük V1 PCB tasarım ekranı üçüncü görünüm", en: "Electronic dummy load V1 PCB design view 3" } },
+        { selector: 'img[src$="/v1-pcb-design-4.png"]', attr: "alt", text: { tr: "Elektronik kör yük V1 PCB tasarım ekranı dördüncü görünüm", en: "Electronic dummy load V1 PCB design view 4" } },
+        { selector: ".project-gallery-section .gallery-group:nth-of-type(2) .gallery", attr: "aria-label", text: { tr: "Elektronik kör yük V1 osiloskop görüntüleri", en: "Electronic dummy load V1 oscilloscope images" } },
+        { selector: 'img[src$="/v1-scope-i2c.png"]', attr: "alt", text: { tr: "Elektronik kör yük V1 I2C osiloskop ölçümü", en: "Electronic dummy load V1 I2C oscilloscope measurement" } },
+        { selector: 'img[src$="/v1-regulator-before-coil.png"]', attr: "alt", text: { tr: "Elektronik kör yük V1 regülatör bobin öncesi ölçüm", en: "Electronic dummy load V1 regulator measurement before inductor" } },
+        { selector: 'img[src$="/v1-regulator-output.png"]', attr: "alt", text: { tr: "Elektronik kör yük V1 regülatör çıkışı ölçüm", en: "Electronic dummy load V1 regulator output measurement" } },
+        { selector: 'img[src$="/v1-scope-test-1.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük V1 osiloskop test düzeneği birinci görünüm", en: "Electronic dummy load V1 oscilloscope test setup first view" } },
+        { selector: 'img[src$="/v1-scope-test-2.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük V1 osiloskop test düzeneği ikinci görünüm", en: "Electronic dummy load V1 oscilloscope test setup second view" } },
+        { selector: 'img[src$="/v1-scope-test-3.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük V1 osiloskop test düzeneği üçüncü görünüm", en: "Electronic dummy load V1 oscilloscope test setup third view" } },
+        { selector: 'img[src$="/v1-scope-test-4.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük V1 osiloskop test düzeneği dördüncü görünüm", en: "Electronic dummy load V1 oscilloscope test setup fourth view" } },
+        { selector: ".project-gallery-section .gallery-group:nth-of-type(3) .gallery", attr: "aria-label", text: { tr: "Elektronik kör yük V1 test fotoğrafları", en: "Electronic dummy load V1 test photos" } },
+        { selector: 'img[src$="/v1-test-initial-1.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük V1 ilk test görünümü", en: "Electronic dummy load V1 first test view" } },
+        { selector: 'img[src$="/v1-test-initial-2.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük V1 ikinci test görünümü", en: "Electronic dummy load V1 second test view" } },
+        { selector: 'img[src$="/v1-test-150w-load.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük V1 150W yük testi", en: "Electronic dummy load V1 150W load test" } },
+        { selector: ".project-gallery-section .gallery-group:nth-of-type(4) .gallery", attr: "aria-label", text: { tr: "Elektronik kör yük V1 kasa fotoğrafları", en: "Electronic dummy load V1 enclosure photos" } },
+        { selector: 'img[src$="/v1-case-front-latest.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük V1 yeni kasa ön görünüm", en: "Electronic dummy load V1 new enclosure front view" } },
+        { selector: 'img[src$="/v1-case-top-new-upright-cw.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük V1 yeni kasa üst görünüm", en: "Electronic dummy load V1 new enclosure top view" } },
+        { selector: 'img[src$="/v1-case-side-new.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük V1 yeni kasa yan görünüm", en: "Electronic dummy load V1 new enclosure side view" } },
+        { selector: 'img[src$="/v1-case-rear-new-upright-cw.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük V1 yeni kasa arka görünüm", en: "Electronic dummy load V1 new enclosure rear view" } },
+        { selector: 'img[src$="/v1-case-angle.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük V1 kasa açılı görünüm", en: "Electronic dummy load V1 enclosure angled view" } },
+        { selector: 'img[src$="/v1-case-side.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük V1 kasa yan görünüm", en: "Electronic dummy load V1 enclosure side view" } },
+        { selector: 'img[src$="/v1-case-top.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük V1 kasa üst görünüm", en: "Electronic dummy load V1 enclosure top view" } },
+        { selector: 'img[src$="/v1-case-rear.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük V1 kasa arka görünüm", en: "Electronic dummy load V1 enclosure rear view" } },
+        { selector: 'img[src$="/v1-case-internal-1-landscape.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük V1 iç yerleşim birinci görünüm", en: "Electronic dummy load V1 internal layout first view" } },
+        { selector: 'img[src$="/v1-case-internal-2-landscape.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük V1 iç yerleşim ikinci görünüm", en: "Electronic dummy load V1 internal layout second view" } },
+        { selector: 'img[src$="/v1-case-internal-3-landscape.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük V1 iç yerleşim üçüncü görünüm", en: "Electronic dummy load V1 internal layout third view" } },
+        { selector: ".project-gallery-section .gallery-group:nth-of-type(5) .gallery", attr: "aria-label", text: { tr: "Elektronik kör yük prototip cihaz fotoğrafları", en: "Electronic dummy load prototype device photos" } },
+        { selector: 'img[src$="/prototype-v1-side-by-side.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük prototip ve V1 cihaz yan yana", en: "Electronic dummy load prototype and V1 device side by side" } },
+        { selector: 'img[src$="/prototype-device-1.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük prototip cihaz birinci görünüm", en: "Electronic dummy load prototype device first view" } },
+        { selector: 'img[src$="/prototype-device-2.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük prototip cihaz ikinci görünüm", en: "Electronic dummy load prototype device second view" } },
+        { selector: 'img[src$="/prototype-device-3-upright-cw.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük prototip cihaz üçüncü görünüm", en: "Electronic dummy load prototype device third view" } },
+        { selector: 'img[src$="/prototype-extra-1.jpg"]', attr: "alt", text: { tr: "Elektronik kör yük prototip cihaz ek görünüm", en: "Electronic dummy load prototype device extra view" } },
+        { selector: 'img[src$="/prototype-extra-2.png"]', attr: "alt", text: { tr: "Elektronik kör yük prototip cihaz ek ekran görüntüsü", en: "Electronic dummy load prototype device extra screenshot" } }
       ]
     },
     "esc-20a": {
@@ -121,6 +171,13 @@ const siteTranslations = {
         { selector: ".project-detail-text p:nth-of-type(2)", text: { tr: "Çalışma mantığı bilinçli olarak oldukça temel tutuldu. Motor hız kontrolü MOSFET anahtarlama yapısı üzerinden sağlanırken, motorun yön değişimi faz değiştirici röleler ile gerçekleştirildi.", en: "The operating logic was intentionally kept very basic. Motor speed control is handled through MOSFET switching, while direction change is done with phase-switching relays." } },
         { selector: ".project-detail-text p:nth-of-type(3)", text: { tr: "Bu çalışma bana motor sürücü devrelerinde güç katı yerleşimi, MOSFET kullanımı, röle ile yön değiştirme mantığı ve basit kontrol devrelerinin sınırları hakkında pratik deneyim kazandırdı.", en: "This work gave me practical experience in power-stage layout, MOSFET usage, relay-based direction change and the limits of simple control circuits in motor driver designs." } },
         { selector: "main > section h2", text: { tr: "Fotoğraflar", en: "Photos" } }
+      ],
+      attrs: [
+        { selector: ".gallery", attr: "aria-label", text: { tr: "ESC 20A fotoğrafları", en: "ESC 20A photos" } },
+        { selector: 'img[src$="/esc-assembly-front.jpg"]', attr: "alt", text: { tr: "ESC montaj ön görünüm", en: "ESC assembly front view" } },
+        { selector: 'img[src$="/esc-assembly-back.jpg"]', attr: "alt", text: { tr: "ESC montaj arka görünüm", en: "ESC assembly rear view" } },
+        { selector: 'img[src$="/esc-pcb-top.png"]', attr: "alt", text: { tr: "ESC PCB üst katman", en: "ESC PCB top layer" } },
+        { selector: 'img[src$="/esc-pcb-bottom.png"]', attr: "alt", text: { tr: "ESC PCB alt katman", en: "ESC PCB bottom layer" } }
       ]
     },
     "e-bike-battery": {
@@ -134,6 +191,14 @@ const siteTranslations = {
         { selector: ".project-detail-text p:nth-of-type(2)", text: { tr: "Batarya paketinde hücre dizilimi, seri-paralel bağlantı yapısı, 20A BMS entegrasyonu ve paketleme adımları üzerinde çalıştım.", en: "I worked on cell layout, series-parallel connection structure, 20A BMS integration and packaging steps." } },
         { selector: ".project-detail-text p:nth-of-type(3)", text: { tr: "Bu çalışma sayesinde batarya paketleme, BMS bağlantısı, hücre balanslama ve güvenli montaj konularında pratik deneyim kazandım.", en: "This work gave me practical experience in battery pack assembly, BMS wiring, cell balancing and safe assembly practices." } },
         { selector: "main > section h2", text: { tr: "Fotoğraflar", en: "Photos" } }
+      ],
+      attrs: [
+        { selector: ".gallery", attr: "aria-label", text: { tr: "E-Bike batarya fotoğrafları", en: "E-bike battery photos" } },
+        { selector: 'img[src$="/ebike-pack-top.jpg"]', attr: "alt", text: { tr: "E-Bike batarya üst görünüm", en: "E-bike battery top view" } },
+        { selector: 'img[src$="/ebike-pack-side.jpg"]', attr: "alt", text: { tr: "E-Bike batarya yan görünüm", en: "E-bike battery side view" } },
+        { selector: 'img[src$="/ebike-cell-layout.jpg"]', attr: "alt", text: { tr: "Batarya hücre düzeni", en: "Battery cell layout" } },
+        { selector: 'img[src$="/ebike-weld-closeup.jpg"]', attr: "alt", text: { tr: "Batarya kaynak detayı", en: "Battery spot-weld close-up" } },
+        { selector: 'img[src$="/ebike-bms-layout.jpg"]', attr: "alt", text: { tr: "Batarya BMS yerleşimi", en: "Battery BMS layout" } }
       ]
     },
     "rc-car": {
@@ -151,7 +216,12 @@ const siteTranslations = {
         { selector: "main > section:nth-of-type(1) h2", text: { tr: "Fotoğraflar", en: "Photos" } }
       ],
       attrs: [
-        { selector: ".project-video-embed", attr: "title", text: { tr: "RC Car Sürüş Videosu", en: "RC Car Driving Video" } }
+        { selector: ".project-video-embed", attr: "title", text: { tr: "RC Car Sürüş Videosu", en: "RC Car Driving Video" } },
+        { selector: ".gallery", attr: "aria-label", text: { tr: "RC Car fotoğrafları", en: "RC car photos" } },
+        { selector: 'img[src$="/rc-car-body-front.jpg"]', attr: "alt", text: { tr: "RC car ön görünüm", en: "RC car front view" } },
+        { selector: 'img[src$="/rc-car-body-side.jpg"]', attr: "alt", text: { tr: "RC car yan görünüm", en: "RC car side view" } },
+        { selector: 'img[src$="/rc-car-body-top.jpg"]', attr: "alt", text: { tr: "RC car üst görünüm", en: "RC car top view" } },
+        { selector: 'img[src$="/rc-car-electronics.jpg"]', attr: "alt", text: { tr: "RC car elektronik yerleşim", en: "RC car electronics layout" } }
       ]
     },
     "auto-printer-shutdown": {
@@ -202,19 +272,25 @@ const siteTranslations = {
         { selector: ".device-list li:nth-of-type(2)", html: { tr: "<strong>Rigol, Keysight / Agilent, Tektronix:</strong> komut setleri kılavuzlara göre yazıldı, henüz gerçek cihazla denenmedi.", en: "<strong>Rigol, Keysight / Agilent, Tektronix:</strong> command sets written from the manuals, not yet tested with real instruments." } },
         { selector: ".device-list li:nth-of-type(3)", html: { tr: "<strong>Diğer markalar:</strong> Keysight tarzı genel SCPI komutları denenir.", en: "<strong>Other brands:</strong> generic Keysight-style SCPI commands are tried." } },
         { selector: "main > section:nth-of-type(4) h2", text: { tr: "Görseller", en: "Images" } }
+      ],
+      attrs: [
+        { selector: ".gallery", attr: "aria-label", text: { tr: "ScopeRec görselleri", en: "ScopeRec images" } },
+        { selector: 'img[src$="/scoperec-wordmark.png"]', attr: "alt", text: { tr: "ScopeRec logosu", en: "ScopeRec logo" } },
+        { selector: 'img[src$="/scopeview-logo.png"]', attr: "alt", text: { tr: "ScopeView logosu", en: "ScopeView logo" } }
       ]
     }
   }
 };
 
 function getPageKey() {
+  if (window.location.pathname === "/en") return "home";
   const page = window.location.pathname.split("/").pop() || "index.html";
   if (page === "index.html" || page === "") return "home";
   return page.replace(/\.html$/, "");
 }
 
 function isEnglishPath(pathname = window.location.pathname) {
-  return pathname === "/en/" || pathname.startsWith("/en/");
+  return pathname === "/en" || pathname.startsWith("/en/");
 }
 
 function getCurrentLanguage() {
@@ -383,8 +459,14 @@ function getSavedTheme() {
   }
 }
 
+function getExplicitTheme() {
+  const active = document.documentElement.dataset.theme;
+  if (active === "light" || active === "dark") return active;
+  return getSavedTheme();
+}
+
 function getEffectiveTheme() {
-  return getSavedTheme() || (systemDarkQuery && systemDarkQuery.matches ? "dark" : "light");
+  return getExplicitTheme() || (systemDarkQuery && systemDarkQuery.matches ? "dark" : "light");
 }
 
 function updateThemeToggle() {
@@ -397,7 +479,7 @@ function updateThemeToggle() {
     button.setAttribute("aria-label", THEME_LABELS[language][next]);
     button.title = THEME_LABELS[language][next];
   }
-  if (getSavedTheme()) {
+  if (getExplicitTheme()) {
     document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
       meta.setAttribute("content", THEME_COLORS[theme]);
     });

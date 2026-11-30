@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <script>
+      /* Varsayılan dil İngilizce: ziyaretçi TR'yi kendisi seçmediyse İngilizce sürüme yönlendir. */
+      (function () {
+        var choice = null;
+        try {
+          if (/[?&]lang=tr(&|$)/.test(location.search)) localStorage.setItem("site-language-choice", "tr");
+          choice = localStorage.getItem("site-language-choice");
+        } catch (e) {}
+        if (/[?&]lang=tr(&|$)/.test(location.search) || choice === "tr") return;
+        if (/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) return;
+        var path = location.pathname.replace(/\/index\.html$/, "/");
+        location.replace("/en" + path + location.search + location.hash);
+      })();
+    </script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KV6KF3EGN"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-1KV6KF3EGN');
+    </script>
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WB5RRHJZ');</script>
+    <!-- End Google Tag Manager -->
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ScopeRec | Proje Detayı</title>
+    <meta name="description" content="ScopeRec: osiloskoptan USB ya da ağ üzerinden sürekli ölçüm okuyan, kaydeden ve limit kontrolü yapan açık kaynak uygulama.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WB5RRHJZ"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <main class="section" style="width:min(980px,100% - 2rem);margin:0 auto;padding:3rem 0;">
+      <a class="project-open-link" href="../index.html#projeler">← Projelere Dön</a>
+      <h1>ScopeRec</h1>
+      <p class="lead">
+        Osiloskoptan USB ya da ağ üzerinden sürekli ölçüm okuyan, bu ölçümleri kaydeden ve limit dışı
+        durumları yakalayan açık kaynak ölçüm ve kayıt uygulaması.
+      </p>
+
+      <div class="project-download-panel project-source-panel">
+        <p class="project-download-kicker">Kaynak Kod</p>
+        <a class="project-download-link" href="https://github.com/omerikinci/ScopeRec" target="_blank" rel="noopener">
+          <span class="project-download-title">GitHub'da ScopeRec</span>
+          <span class="project-download-note">Kaynak kod, Windows paketleri ve kullanım kılavuzu.</span>
+        </a>
+      </div>
+
+      <article class="project-card project-detail-text" style="margin-top:1rem;">
+        <h2>Proje Özeti</h2>
+        <p>Uzun süren testlerde osiloskop ekranındaki değerleri sürekli takip etmek ve kaydetmek için ScopeRec'i geliştirdim. Uygulama, osiloskoptan seçilen kanal ve ölçümleri (RMS, ortalama, tepe-tepe, frekans, periyot vb.) düzenli aralıklarla okuyup canlı grafikte gösteriyor ve CSV dosyasına kaydediyor.</p>
+        <p>Osiloskopla WinUSB sürücüsü üzerinden doğrudan konuşuyor; NI-VISA ya da USBTMC sürücüsü kurmak gerekmiyor. Bağlantı USB ya da ağ (ham SCPI soketi) üzerinden kurulabiliyor. Komut seti, cihazın kimliğinden (<code>*IDN?</code>) otomatik seçiliyor.</p>
+        <p>Ölçülen değer belirlenen alt/üst limitin dışına çıktığında uygulama uyarı veriyor ve olayı saati ve süresiyle birlikte kayda geçiriyor. Böylece saatler, hatta günler süren yük ve dayanıklılık testlerinde ekran başında beklemeden sorunlu anları sonradan bulabiliyorum.</p>
+        <p>Geliştirme sırasında öğrendiğim önemli bir detay: SDS1104X-E, sorgular arka arkaya çok hızlı gelirse yeni yakalama yapamıyor; ekran donuyor ve hep aynı değer dönüyor. Bu yüzden sorgular arasında en az 40 ms bekleme bırakılıyor.</p>
+      </article>
+
+      <section class="section">
+        <h2>Öne Çıkan Özellikler</h2>
+        <article class="project-card project-detail-text feature-list" style="margin-top:1rem;">
+          <ul>
+            <li>Canlı grafik ve min / maks / ortalama değer kutuları; 5 saniyeden 10 güne kadar seçilebilen zaman aralığı</li>
+            <li>Limit kontrolü: limit dışı olaylar saati ve süresiyle olay listesine ve log dosyasına yazılır</li>
+            <li>Başlat, duraklat, devam et ve testi bitir akışı; test bitince süre, okuma sayısı ve min / maks / ortalama özeti</li>
+            <li>Grafiğe notlu işaret koyma, grafiği PNG olarak kaydetme, osiloskop ekranını resim olarak alma (Siglent)</li>
+            <li>Gömülü seri port terminali: aynı anda 3 bağlantıya kadar Arduino, STM32, ESP32 gibi kartlardan gelen değerleri ölçümle aynı grafikte çizme</li>
+            <li>Kablo çıkması ya da kartın yeniden başlaması gibi kopmalarda otomatik yeniden bağlanma</li>
+            <li>Türkçe / İngilizce arayüz, açık / koyu tema</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="section">
+        <h2>Paketteki Araçlar</h2>
+        <div class="skill-grid">
+          <article class="skill-card">
+            <h3>ScopeRec</h3>
+            <p>Canlı ölçüm, limit kontrolü ve kayıt uygulaması.</p>
+          </article>
+          <article class="skill-card">
+            <h3>ScopeView</h3>
+            <p>Alınan kayıtları inceleyen görüntüleyici: limit dışı aralıklar, bağlantı kopmaları ve olay listesi.</p>
+          </article>
+          <article class="skill-card">
+            <h3>ScopeCli</h3>
+            <p>Komut satırı aracı: SCPI terminali, sürekli ölçüm okuma, dalga şekli çekme ve TCP köprüsü.</p>
+          </article>
+          <article class="skill-card">
+            <h3>Platformlar</h3>
+            <p>Windows (.NET Framework 4), macOS için PySide6/Qt tabanlı yerel uygulama ve ayrı bir Rust sürümü.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Desteklenen Cihazlar</h2>
+        <article class="project-card project-detail-text device-list" style="margin-top:1rem;">
+          <ul>
+            <li><strong>Siglent SDS1104X-E:</strong> gerçek cihazla denendi.</li>
+            <li><strong>Rigol, Keysight / Agilent, Tektronix:</strong> komut setleri kılavuzlara göre yazıldı, henüz gerçek cihazla denenmedi.</li>
+            <li><strong>Diğer markalar:</strong> Keysight tarzı genel SCPI komutları denenir.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="section">
+        <h2>Görseller</h2>
+        <div class="gallery" aria-label="ScopeRec görselleri">
+          <img class="gallery-img-contain" src="../assets/images/thumbs/projects/scoperec/scoperec-wordmark.png" data-full="../assets/images/projects/scoperec/scoperec-wordmark.png" alt="ScopeRec logosu" loading="lazy">
+          <img class="gallery-img-contain" src="../assets/images/thumbs/projects/scoperec/scopeview-logo.png" data-full="../assets/images/projects/scoperec/scopeview-logo.png" alt="ScopeView logosu" loading="lazy">
+        </div>
+      </section>
+    </main>
+
+    <div class="lightbox" id="lightbox" hidden aria-hidden="true" role="dialog" aria-label="Proje galeri görüntüleyici">
+      <button class="lightbox-close" type="button" id="lightboxClose" aria-label="Galeri kapat">Kapat</button>
+      <button class="lightbox-nav lightbox-prev" type="button" id="lightboxPrev" aria-label="Önceki görsel">&#10094;</button>
+      <figure class="lightbox-figure">
+        <div class="lightbox-loader" id="lightboxLoader" aria-hidden="true">
+          <span class="lightbox-spinner"></span>
+          <span>Yükleniyor...</span>
+        </div>
+        <img id="lightboxImage" src="" alt="">
+        <figcaption id="lightboxCaption"></figcaption>
+      </figure>
+      <button class="lightbox-nav lightbox-next" type="button" id="lightboxNext" aria-label="Sonraki görsel">&#10095;</button>
+      <p class="lightbox-counter" id="lightboxCounter"></p>
+    </div>
+
+    <script src="../translations.js"></script>
+    <script src="../main.js"></script>
+  </body>
+</html>

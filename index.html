@@ -1,6 +1,20 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="tr">
   <head>
+    <script>
+      /* Varsayılan dil İngilizce: ziyaretçi TR'yi kendisi seçmediyse İngilizce sürüme yönlendir. */
+      (function () {
+        var choice = null;
+        try {
+          if (/[?&]lang=tr(&|$)/.test(location.search)) localStorage.setItem("site-language-choice", "tr");
+          choice = localStorage.getItem("site-language-choice");
+        } catch (e) {}
+        if (/[?&]lang=tr(&|$)/.test(location.search) || choice === "tr") return;
+        if (/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) return;
+        var path = location.pathname.replace(/\/index\.html$/, "/");
+        location.replace("/en" + path + location.search + location.hash);
+      })();
+    </script>
       <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KV6KF3EGN"></script>
 <script>
@@ -45,6 +59,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="mailto:omersalihikinci@outlook.com" id="email-btn">E-posta Gönder</a>
+          <a class="btn btn-secondary" href="https://github.com/omerikinci" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-secondary" href="https://www.youtube.com/@%C3%96merSalih%C4%B0kinci" target="_blank" rel="noopener">YouTube</a>
         </div>
       </section>
 
@@ -77,6 +93,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowfullscreen
               ></iframe>
+            </div>
+          </article>
+
+          <article class="project-card project-preview" data-project-url="projects/scoperec.html">
+            <div class="project-preview-media">
+              <img class="project-preview-img" src="assets/images/thumbs/projects/scoperec/scoperec-logo.png" alt="ScopeRec logosu" loading="lazy">
+            </div>
+            <div class="project-preview-body">
+              <p class="project-kicker">Ölçüm Yazılımı</p>
+              <h3>ScopeRec</h3>
+              <p>
+                Osiloskoptan USB ya da ağ üzerinden sürekli ölçüm okuyan, kaydeden ve limit dışı
+                durumları yakalayan açık kaynak uygulama. Uzun süren testleri ekran başında
+                beklemeden takip etmek için geliştirdim.
+              </p>
+              <a class="project-open-link" href="projects/scoperec.html">Detay Sayfası</a>
             </div>
           </article>
 
@@ -126,6 +158,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
           </article>
 
+          <article class="project-card" data-project-url="projects/auto-printer-shutdown.html">
+            <p class="project-kicker">Otomasyon</p>
+            <h3>Otomatik 3D Yazıcı Kapatıcı</h3>
+            <p>
+              MZ80 sensör ve Arduino Uno ile baskının bittiğini algılayıp 3D yazıcıyı
+              röleler üzerinden otomatik kapatan basit kontrol devresi.
+            </p>
+            <a class="project-open-link" href="projects/auto-printer-shutdown.html">Detay Sayfası</a>
+          </article>
+
         </div>
       </section>
 
@@ -150,10 +192,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </article>
         </div>
       </section>
+
+      <section id="hakkimda" class="section reveal">
+        <h2>Hakkımda</h2>
+        <div class="about-card">
+          <p>
+            Elektronik teknisyeniyim. Güç elektroniği, batarya sistemleri ve test ekipmanları üzerine
+            projeler geliştiriyorum. Projelerimi genellikle uçtan uca kendim yürütüyorum: şema ve PCB
+            tasarımı KiCad'de, kasa tasarımı Blender'da ve 3D yazıcıda, firmware STM32 ve Arduino
+            üzerinde, doğrulama ise osiloskop ve ölçüm cihazlarıyla.
+          </p>
+          <p>
+            Ölçüm işlerini kolaylaştırmak için ScopeRec gibi kendi yazılım araçlarımı da geliştiriyorum.
+            Projelerimin kaynak dosyalarını GitHub'da, videolarını YouTube'da paylaşıyorum. Bir proje
+            hakkında soru sormak ya da birlikte çalışmak için bana e-posta gönderebilirsiniz.
+          </p>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
       <p>Ömer Salih İKİNCİ - Elektronik projeleri ve notları</p>
+      <nav class="footer-links" aria-label="Bağlantılar">
+        <a href="mailto:omersalihikinci@outlook.com">E-posta</a>
+        <a href="https://github.com/omerikinci" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.youtube.com/@%C3%96merSalih%C4%B0kinci" target="_blank" rel="noopener">YouTube</a>
+      </nav>
     </footer>
 
     <div class="lightbox" id="lightbox" hidden aria-hidden="true" role="dialog" aria-label="Proje galeri görüntüleyici">

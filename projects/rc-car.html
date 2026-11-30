@@ -1,6 +1,20 @@
 <!doctype html>
 <html lang="tr">
   <head>
+    <script>
+      /* Varsayılan dil İngilizce: ziyaretçi TR'yi kendisi seçmediyse İngilizce sürüme yönlendir. */
+      (function () {
+        var choice = null;
+        try {
+          if (/[?&]lang=tr(&|$)/.test(location.search)) localStorage.setItem("site-language-choice", "tr");
+          choice = localStorage.getItem("site-language-choice");
+        } catch (e) {}
+        if (/[?&]lang=tr(&|$)/.test(location.search) || choice === "tr") return;
+        if (/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) return;
+        var path = location.pathname.replace(/\/index\.html$/, "/");
+        location.replace("/en" + path + location.search + location.hash);
+      })();
+    </script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KV6KF3EGN"></script>
     <script>

@@ -3,7 +3,8 @@ const siteTranslations = {
     items: [
       { selector: 'a.project-open-link[href="../index.html#projeler"]', text: { tr: "← Projelere Dön", en: "← Back to Projects" } },
       { selector: "#lightboxClose", text: { tr: "Kapat", en: "Close" } },
-      { selector: "#lightboxLoader span:last-child", text: { tr: "Yükleniyor...", en: "Loading..." } }
+      { selector: "#lightboxLoader span:last-child", text: { tr: "Yükleniyor...", en: "Loading..." } },
+      { selector: ".project-source-panel .project-download-kicker", text: { tr: "Kaynak Kod", en: "Source Code" } }
     ],
     attrs: [
       { selector: "#lightbox", attr: "aria-label", text: { tr: "Proje galeri görüntüleyici", en: "Project gallery viewer" } },
@@ -28,17 +29,24 @@ const siteTranslations = {
         { selector: ".project-list > article:nth-of-type(1) h3", text: { tr: "Elektronik Kör Yük", en: "Electronic Dummy Load" } },
         { selector: ".project-list > article:nth-of-type(1) p:not(.project-kicker)", text: { tr: "Prototip kör yük cihazının V1 versiyonunu geliştirdim. Kasa yerleşimi, PCB uygulaması, osiloskop ölçümleri ve test süreciyle cihazı daha düzenli, izlenebilir ve kullanılabilir hale getirdim.", en: "I developed the V1 version of my prototype dummy load. Through enclosure layout, PCB implementation, oscilloscope measurements and testing, I made the device more organized, traceable and usable." } },
         { selector: ".project-list > article:nth-of-type(1) .project-open-link", text: { tr: "Detay Sayfası", en: "Details" } },
-        { selector: ".project-list > article:nth-of-type(2) .project-kicker", text: { tr: "Güç Elektroniği", en: "Power Electronics" } },
-        { selector: ".project-list > article:nth-of-type(2) p:not(.project-kicker)", text: { tr: "Fırçalı DC motor için geliştirdiğim, yön değişimini rölelerle yapan basit yapıda 20A motor sürücü prototipi.", en: "A simple 20A motor driver prototype for a brushed DC motor, using relays for direction change." } },
+        { selector: ".project-list > article:nth-of-type(2) .project-kicker", text: { tr: "Ölçüm Yazılımı", en: "Measurement Software" } },
+        { selector: ".project-list > article:nth-of-type(2) p:not(.project-kicker)", text: { tr: "Osiloskoptan USB ya da ağ üzerinden sürekli ölçüm okuyan, kaydeden ve limit dışı durumları yakalayan açık kaynak uygulama. Uzun süren testleri ekran başında beklemeden takip etmek için geliştirdim.", en: "An open-source app that continuously reads measurements from an oscilloscope over USB or the network, logs them and catches out-of-limit events. I built it to follow long-running tests without sitting in front of the screen." } },
         { selector: ".project-list > article:nth-of-type(2) .project-open-link", text: { tr: "Detay Sayfası", en: "Details" } },
-        { selector: ".project-list > article:nth-of-type(3) .project-kicker", text: { tr: "Batarya Sistemleri", en: "Battery Systems" } },
-        { selector: ".project-list > article:nth-of-type(3) h3", text: { tr: "E-Bike Batarya", en: "E-Bike Battery" } },
-        { selector: ".project-list > article:nth-of-type(3) p:not(.project-kicker)", text: { tr: "10S2P yapıda, 42V 5600mAh kapasitede, 18650 Aspilsan hücrelerle oluşturulan batarya paketi. 20A BMS ve hücre balanslama uygulandı.", en: "A 10S2P, 42V 5600mAh battery pack built with 18650 Aspilsan cells. A 20A BMS and cell balancing were implemented." } },
+        { selector: ".project-list > article:nth-of-type(3) .project-kicker", text: { tr: "Güç Elektroniği", en: "Power Electronics" } },
+        { selector: ".project-list > article:nth-of-type(3) p:not(.project-kicker)", text: { tr: "Fırçalı DC motor için geliştirdiğim, yön değişimini rölelerle yapan basit yapıda 20A motor sürücü prototipi.", en: "A simple 20A motor driver prototype for a brushed DC motor, using relays for direction change." } },
         { selector: ".project-list > article:nth-of-type(3) .project-open-link", text: { tr: "Detay Sayfası", en: "Details" } },
-        { selector: ".project-list > article:nth-of-type(4) .project-kicker", text: { tr: "3D Print ve Modifikasyon", en: "3D Printing and Modification" } },
-        { selector: ".project-list > article:nth-of-type(4) h3", text: { tr: "3D Baskı ve Modifiye RC Araba", en: "3D Printed and Modified RC Car" } },
-        { selector: ".project-list > article:nth-of-type(4) p:not(.project-kicker)", text: { tr: "3D baskı, mekanik modifikasyon ve tek yönlü uçak ESC'si için hazırlanan röleli yön değiştirme devresiyle geliştirdiğim RC araba prototipi. Alıcı kontrollü servo ile mekanik fren sistemi de eklendi.", en: "An RC car prototype built with 3D printed parts, mechanical modifications and a relay-based direction change circuit for a one-way aircraft ESC. A receiver-controlled servo mechanical brake was also added." } },
+        { selector: ".project-list > article:nth-of-type(4) .project-kicker", text: { tr: "Batarya Sistemleri", en: "Battery Systems" } },
+        { selector: ".project-list > article:nth-of-type(4) h3", text: { tr: "E-Bike Batarya", en: "E-Bike Battery" } },
+        { selector: ".project-list > article:nth-of-type(4) p:not(.project-kicker)", text: { tr: "10S2P yapıda, 42V 5600mAh kapasitede, 18650 Aspilsan hücrelerle oluşturulan batarya paketi. 20A BMS ve hücre balanslama uygulandı.", en: "A 10S2P, 42V 5600mAh battery pack built with 18650 Aspilsan cells. A 20A BMS and cell balancing were implemented." } },
         { selector: ".project-list > article:nth-of-type(4) .project-open-link", text: { tr: "Detay Sayfası", en: "Details" } },
+        { selector: ".project-list > article:nth-of-type(5) .project-kicker", text: { tr: "3D Print ve Modifikasyon", en: "3D Printing and Modification" } },
+        { selector: ".project-list > article:nth-of-type(5) h3", text: { tr: "3D Baskı ve Modifiye RC Araba", en: "3D Printed and Modified RC Car" } },
+        { selector: ".project-list > article:nth-of-type(5) p:not(.project-kicker)", text: { tr: "3D baskı, mekanik modifikasyon ve tek yönlü uçak ESC'si için hazırlanan röleli yön değiştirme devresiyle geliştirdiğim RC araba prototipi. Alıcı kontrollü servo ile mekanik fren sistemi de eklendi.", en: "An RC car prototype built with 3D printed parts, mechanical modifications and a relay-based direction change circuit for a one-way aircraft ESC. A receiver-controlled servo mechanical brake was also added." } },
+        { selector: ".project-list > article:nth-of-type(5) .project-open-link", text: { tr: "Detay Sayfası", en: "Details" } },
+        { selector: ".project-list > article:nth-of-type(6) .project-kicker", text: { tr: "Otomasyon", en: "Automation" } },
+        { selector: ".project-list > article:nth-of-type(6) h3", text: { tr: "Otomatik 3D Yazıcı Kapatıcı", en: "Automatic 3D Printer Shutdown" } },
+        { selector: ".project-list > article:nth-of-type(6) p:not(.project-kicker)", text: { tr: "MZ80 sensör ve Arduino Uno ile baskının bittiğini algılayıp 3D yazıcıyı röleler üzerinden otomatik kapatan basit kontrol devresi.", en: "A simple control circuit that uses an MZ80 sensor and an Arduino Uno to detect when a print has finished and automatically switch the 3D printer off through relays." } },
+        { selector: ".project-list > article:nth-of-type(6) .project-open-link", text: { tr: "Detay Sayfası", en: "Details" } },
         { selector: "#yetenekler h2", text: { tr: "Yetenekler ve Araçlar", en: "Skills and Tools" } },
         { selector: ".skill-grid article:nth-of-type(1) h3", text: { tr: "Üretim ve Test", en: "Production and Testing" } },
         { selector: ".skill-grid article:nth-of-type(1) p", text: { tr: "THT/SMD lehimleme, devre testleri, hata ayıklama, kalite kontrol.", en: "THT/SMD soldering, circuit testing, debugging and quality control." } },
@@ -47,10 +55,15 @@ const siteTranslations = {
         { selector: ".skill-grid article:nth-of-type(3) h3", text: { tr: "Laboratuvar Araçları", en: "Lab Equipment" } },
         { selector: ".skill-grid article:nth-of-type(3) p", text: { tr: "Osiloskop, multimetre, LCR metre, güç kaynağı, elektronik kör yük, sıcak hava istasyonu.", en: "Oscilloscope, multimeter, LCR meter, power supply, electronic dummy load and hot air station." } },
         { selector: ".skill-grid article:nth-of-type(4) h3", text: { tr: "Yazılım", en: "Software" } },
+        { selector: "#hakkimda h2", text: { tr: "Hakkımda", en: "About Me" } },
+        { selector: "#hakkimda .about-card p:nth-of-type(1)", text: { tr: "Elektronik teknisyeniyim. Güç elektroniği, batarya sistemleri ve test ekipmanları üzerine projeler geliştiriyorum. Projelerimi genellikle uçtan uca kendim yürütüyorum: şema ve PCB tasarımı KiCad'de, kasa tasarımı Blender'da ve 3D yazıcıda, firmware STM32 ve Arduino üzerinde, doğrulama ise osiloskop ve ölçüm cihazlarıyla.", en: "I am an electronics technician. I build projects around power electronics, battery systems and test equipment, and I usually take them from start to finish myself: schematic and PCB design in KiCad, enclosure design in Blender and on the 3D printer, firmware on STM32 and Arduino, and verification with an oscilloscope and other measurement tools." } },
+        { selector: "#hakkimda .about-card p:nth-of-type(2)", text: { tr: "Ölçüm işlerini kolaylaştırmak için ScopeRec gibi kendi yazılım araçlarımı da geliştiriyorum. Projelerimin kaynak dosyalarını GitHub'da, videolarını YouTube'da paylaşıyorum. Bir proje hakkında soru sormak ya da birlikte çalışmak için bana e-posta gönderebilirsiniz.", en: "I also write my own software tools, such as ScopeRec, to make measurement work easier. I share the source files of my projects on GitHub and their videos on YouTube. Feel free to email me if you have a question about a project or would like to work together." } },
+        { selector: ".footer-links a:nth-of-type(1)", text: { tr: "E-posta", en: "Email" } },
         { selector: ".site-footer p", text: { tr: "Ömer Salih İKİNCİ - Elektronik projeleri ve notları", en: "Ömer Salih İKİNCİ - Electronics projects and notes" } }
       ],
       attrs: [
-        { selector: ".project-video-embed", attr: "title", text: { tr: "Kör Yük Proje Videosu", en: "Dummy Load Project Video" } }
+        { selector: ".project-video-embed", attr: "title", text: { tr: "Kör Yük Proje Videosu", en: "Dummy Load Project Video" } },
+        { selector: ".footer-links", attr: "aria-label", text: { tr: "Bağlantılar", en: "Links" } }
       ]
     },
     "electronic-dummy-load": {
@@ -62,9 +75,11 @@ const siteTranslations = {
       items: [
         { selector: "h1", text: { tr: "Elektronik Kör Yük V1", en: "Electronic Dummy Load V1" } },
         { selector: ".lead", text: { tr: "Var olan elektronik kör yük prototip cihazının V1 versiyonunu geliştirdim. Bu çalışma kapsamında kasa yerleşimi, PCB uygulaması, test bağlantıları ve osiloskopla sinyal takibi üzerinde iyileştirmeler yaptım.", en: "I developed the V1 version of my existing electronic dummy load prototype. In this version I improved the enclosure layout, PCB implementation, test connections and oscilloscope-based signal checks." } },
-        { selector: ".project-download-kicker", text: { tr: "Şematik", en: "Schematic" } },
-        { selector: ".project-download-title", text: { tr: "Şematik PDF", en: "Schematic PDF" } },
-        { selector: ".project-download-note", text: { tr: "Tıklayınca PDF dosyası indirilir.", en: "Click to download the PDF file." } },
+        { selector: ".project-download-panel:not(.project-source-panel) .project-download-kicker", text: { tr: "Şematik", en: "Schematic" } },
+        { selector: ".project-download-panel:not(.project-source-panel) .project-download-title", text: { tr: "Şematik PDF", en: "Schematic PDF" } },
+        { selector: ".project-download-panel:not(.project-source-panel) .project-download-note", text: { tr: "Tıklayınca PDF dosyası indirilir.", en: "Click to download the PDF file." } },
+        { selector: ".project-source-panel .project-download-title", text: { tr: "GitHub'da ELV1", en: "ELV1 on GitHub" } },
+        { selector: ".project-source-panel .project-download-note", text: { tr: "STM32 firmware, KiCad şema ve PCB dosyaları.", en: "STM32 firmware, KiCad schematic and PCB files." } },
         { selector: ".project-detail-text h2", text: { tr: "Geliştirme Süreci", en: "Development Process" } },
         { selector: ".project-detail-text p:nth-of-type(1)", text: { tr: "Elektronik kör yük cihazının ilk stabil versiyonu olan V1'i tamamladım.", en: "I completed V1, the first stable version of the electronic dummy load device." } },
         { selector: ".project-detail-text p:nth-of-type(2)", text: { tr: "Bu versiyondan önce bir prototip cihaz ürettim. Prototip üzerinde testler gerçekleştirdim, karşılaştığım problemleri not aldım ve V1 tasarımına bu hataları düzeltecek şekilde başladım.", en: "Before this version, I built a prototype device. I tested it, noted the problems I encountered and started the V1 design with the goal of fixing those issues." } },
@@ -144,11 +159,49 @@ const siteTranslations = {
       description: { tr: "Otomatik 3D yazıcı kapatıcı proje detayı.", en: "Automatic 3D printer shutdown project details." },
       items: [
         { selector: "h1", text: { tr: "Otomatik 3D Yazıcı Kapatıcı", en: "Automatic 3D Printer Shutdown" } },
+        { selector: ".project-source-panel .project-download-title", text: { tr: "GitHub'da proje kodu", en: "Project code on GitHub" } },
+        { selector: ".project-source-panel .project-download-note", text: { tr: "Arduino kaynak kodu.", en: "Arduino source code." } },
         { selector: ".lead", text: { tr: "3D yazıcı baskısı tamamlandığında sistemi otomatik kapatmak için geliştirdiğim basit kontrol devresi.", en: "A simple control circuit I developed to automatically shut down the system when a 3D printer job is completed." } },
         { selector: ".project-detail-text h2", text: { tr: "Proje Özeti", en: "Project Summary" } },
         { selector: ".project-detail-text p:nth-of-type(1)", text: { tr: "Bu projede 3D yazıcı baskısı tamamlandığında sistemi otomatik olarak kapatmak için basit bir kontrol devresi geliştirdim.", en: "In this project, I developed a simple control circuit to automatically turn off the system when a 3D print is completed." } },
         { selector: ".project-detail-text p:nth-of-type(2)", text: { tr: "MZ80 sensör ve Arduino Uno kullanarak baskı bitiş durumunu algılayan, ardından yazıcıyı güvenli şekilde kapatmayı hedefleyen bir sistem oluşturdum.", en: "Using an MZ80 sensor and Arduino Uno, I created a system that detects the end of a print and then aims to shut down the printer safely." } },
         { selector: ".project-detail-text p:nth-of-type(3)", text: { tr: "Proje küçük ölçekli olsa da sensör okuma, röle/kontrol mantığı ve otomasyon fikrini pratik olarak uygulamamı sağladı.", en: "Although it was a small-scale project, it let me practically apply sensor reading, relay/control logic and the idea of automation." } }
+      ]
+    },
+    scoperec: {
+      title: { tr: "ScopeRec | Proje Detayı", en: "ScopeRec | Project Details" },
+      description: {
+        tr: "ScopeRec: osiloskoptan USB ya da ağ üzerinden sürekli ölçüm okuyan, kaydeden ve limit kontrolü yapan açık kaynak uygulama.",
+        en: "ScopeRec: an open-source app that continuously reads, logs and limit-checks oscilloscope measurements over USB or the network."
+      },
+      items: [
+        { selector: ".lead", text: { tr: "Osiloskoptan USB ya da ağ üzerinden sürekli ölçüm okuyan, bu ölçümleri kaydeden ve limit dışı durumları yakalayan açık kaynak ölçüm ve kayıt uygulaması.", en: "An open-source measurement and logging app that continuously reads measurements from an oscilloscope over USB or the network, records them and catches out-of-limit events." } },
+        { selector: ".project-source-panel .project-download-title", text: { tr: "GitHub'da ScopeRec", en: "ScopeRec on GitHub" } },
+        { selector: ".project-source-panel .project-download-note", text: { tr: "Kaynak kod, Windows paketleri ve kullanım kılavuzu.", en: "Source code, Windows packages and user guide." } },
+        { selector: "main > article.project-detail-text h2", text: { tr: "Proje Özeti", en: "Project Summary" } },
+        { selector: "main > article.project-detail-text p:nth-of-type(1)", text: { tr: "Uzun süren testlerde osiloskop ekranındaki değerleri sürekli takip etmek ve kaydetmek için ScopeRec'i geliştirdim. Uygulama, osiloskoptan seçilen kanal ve ölçümleri (RMS, ortalama, tepe-tepe, frekans, periyot vb.) düzenli aralıklarla okuyup canlı grafikte gösteriyor ve CSV dosyasına kaydediyor.", en: "I built ScopeRec to continuously track and record the values on the oscilloscope screen during long tests. The app reads the selected channels and measurements (RMS, mean, peak-to-peak, frequency, period and more) from the oscilloscope at regular intervals, shows them on a live chart and saves them to a CSV file." } },
+        { selector: "main > article.project-detail-text p:nth-of-type(2)", html: { tr: "Osiloskopla WinUSB sürücüsü üzerinden doğrudan konuşuyor; NI-VISA ya da USBTMC sürücüsü kurmak gerekmiyor. Bağlantı USB ya da ağ (ham SCPI soketi) üzerinden kurulabiliyor. Komut seti, cihazın kimliğinden (<code>*IDN?</code>) otomatik seçiliyor.", en: "It talks to the oscilloscope directly through the WinUSB driver, so there is no need to install NI-VISA or a USBTMC driver. It can connect over USB or the network (raw SCPI socket), and the command set is selected automatically from the instrument identity (<code>*IDN?</code>)." } },
+        { selector: "main > article.project-detail-text p:nth-of-type(3)", text: { tr: "Ölçülen değer belirlenen alt/üst limitin dışına çıktığında uygulama uyarı veriyor ve olayı saati ve süresiyle birlikte kayda geçiriyor. Böylece saatler, hatta günler süren yük ve dayanıklılık testlerinde ekran başında beklemeden sorunlu anları sonradan bulabiliyorum.", en: "When a value goes outside the set lower/upper limit, the app raises a warning and records the event with its time and duration. That way I can find the problem moments afterwards in load and endurance tests that run for hours or even days, without having to sit in front of the screen." } },
+        { selector: "main > article.project-detail-text p:nth-of-type(4)", text: { tr: "Geliştirme sırasında öğrendiğim önemli bir detay: SDS1104X-E, sorgular arka arkaya çok hızlı gelirse yeni yakalama yapamıyor; ekran donuyor ve hep aynı değer dönüyor. Bu yüzden sorgular arasında en az 40 ms bekleme bırakılıyor.", en: "One important detail I learned during development: if queries arrive back to back too quickly, the SDS1104X-E cannot make a new acquisition; the screen freezes and it keeps returning the same value. That is why the app waits at least 40 ms between queries." } },
+        { selector: "main > section:nth-of-type(1) h2", text: { tr: "Öne Çıkan Özellikler", en: "Key Features" } },
+        { selector: ".feature-list li:nth-of-type(1)", text: { tr: "Canlı grafik ve min / maks / ortalama değer kutuları; 5 saniyeden 10 güne kadar seçilebilen zaman aralığı", en: "Live chart with min / max / average value boxes and a time window from 5 seconds up to 10 days" } },
+        { selector: ".feature-list li:nth-of-type(2)", text: { tr: "Limit kontrolü: limit dışı olaylar saati ve süresiyle olay listesine ve log dosyasına yazılır", en: "Limit checking: out-of-limit events are written to the event list and the log file with their time and duration" } },
+        { selector: ".feature-list li:nth-of-type(3)", text: { tr: "Başlat, duraklat, devam et ve testi bitir akışı; test bitince süre, okuma sayısı ve min / maks / ortalama özeti", en: "Start, pause, resume and finish test flow, with a summary of duration, reading count and min / max / average at the end" } },
+        { selector: ".feature-list li:nth-of-type(4)", text: { tr: "Grafiğe notlu işaret koyma, grafiği PNG olarak kaydetme, osiloskop ekranını resim olarak alma (Siglent)", en: "Annotated markers on the chart, saving the chart as PNG and capturing the oscilloscope screen as an image (Siglent)" } },
+        { selector: ".feature-list li:nth-of-type(5)", text: { tr: "Gömülü seri port terminali: aynı anda 3 bağlantıya kadar Arduino, STM32, ESP32 gibi kartlardan gelen değerleri ölçümle aynı grafikte çizme", en: "Built-in serial terminal: up to 3 simultaneous connections, plotting values from boards such as Arduino, STM32 or ESP32 on the same chart as the measurement" } },
+        { selector: ".feature-list li:nth-of-type(6)", text: { tr: "Kablo çıkması ya da kartın yeniden başlaması gibi kopmalarda otomatik yeniden bağlanma", en: "Automatic reconnection after drops such as an unplugged cable or a board reset" } },
+        { selector: ".feature-list li:nth-of-type(7)", text: { tr: "Türkçe / İngilizce arayüz, açık / koyu tema", en: "Turkish / English interface with light and dark themes" } },
+        { selector: "main > section:nth-of-type(2) h2", text: { tr: "Paketteki Araçlar", en: "Tools in the Package" } },
+        { selector: ".skill-grid article:nth-of-type(1) p", text: { tr: "Canlı ölçüm, limit kontrolü ve kayıt uygulaması.", en: "Live measurement, limit checking and logging app." } },
+        { selector: ".skill-grid article:nth-of-type(2) p", text: { tr: "Alınan kayıtları inceleyen görüntüleyici: limit dışı aralıklar, bağlantı kopmaları ve olay listesi.", en: "Viewer for recorded logs: out-of-limit ranges, connection drops and an event list." } },
+        { selector: ".skill-grid article:nth-of-type(3) p", text: { tr: "Komut satırı aracı: SCPI terminali, sürekli ölçüm okuma, dalga şekli çekme ve TCP köprüsü.", en: "Command-line tool: SCPI terminal, continuous measurement reading, waveform capture and a TCP bridge." } },
+        { selector: ".skill-grid article:nth-of-type(4) h3", text: { tr: "Platformlar", en: "Platforms" } },
+        { selector: ".skill-grid article:nth-of-type(4) p", text: { tr: "Windows (.NET Framework 4), macOS için PySide6/Qt tabanlı yerel uygulama ve ayrı bir Rust sürümü.", en: "Windows (.NET Framework 4), a native PySide6/Qt app for macOS and a separate Rust version." } },
+        { selector: "main > section:nth-of-type(3) h2", text: { tr: "Desteklenen Cihazlar", en: "Supported Instruments" } },
+        { selector: ".device-list li:nth-of-type(1)", html: { tr: "<strong>Siglent SDS1104X-E:</strong> gerçek cihazla denendi.", en: "<strong>Siglent SDS1104X-E:</strong> tested with a real instrument." } },
+        { selector: ".device-list li:nth-of-type(2)", html: { tr: "<strong>Rigol, Keysight / Agilent, Tektronix:</strong> komut setleri kılavuzlara göre yazıldı, henüz gerçek cihazla denenmedi.", en: "<strong>Rigol, Keysight / Agilent, Tektronix:</strong> command sets written from the manuals, not yet tested with real instruments." } },
+        { selector: ".device-list li:nth-of-type(3)", html: { tr: "<strong>Diğer markalar:</strong> Keysight tarzı genel SCPI komutları denenir.", en: "<strong>Other brands:</strong> generic Keysight-style SCPI commands are tried." } },
+        { selector: "main > section:nth-of-type(4) h2", text: { tr: "Görseller", en: "Images" } }
       ]
     }
   }
@@ -170,7 +223,7 @@ function getCurrentLanguage() {
 
 function saveLanguage(language) {
   try {
-    localStorage.setItem("site-language", language);
+    localStorage.setItem("site-language-choice", language);
   } catch {
     return;
   }
@@ -188,7 +241,11 @@ function applyTranslationSet(set, language) {
 
   (set.items || []).forEach((item) => {
     document.querySelectorAll(item.selector).forEach((element) => {
-      element.textContent = item.text[language];
+      if (item.html) {
+        element.innerHTML = item.html[language];
+      } else {
+        element.textContent = item.text[language];
+      }
     });
   });
 
@@ -241,6 +298,7 @@ function syncSeoLinks(language) {
   upsertHeadLink("canonical", { href: getPublicLanguageUrl(language) });
   upsertHeadLink("alternate", { hreflang: "tr", href: getPublicLanguageUrl("tr") });
   upsertHeadLink("alternate", { hreflang: "en", href: getPublicLanguageUrl("en") });
+  upsertHeadLink("alternate", { hreflang: "x-default", href: getPublicLanguageUrl("en") });
 }
 
 function syncLanguageLinks(language) {
@@ -263,8 +321,8 @@ function navigateToLanguage(language) {
 
 function applyLanguage(language, shouldNavigate = false) {
   const normalized = language === "en" ? "en" : "tr";
-  saveLanguage(normalized);
   if (shouldNavigate) {
+    saveLanguage(normalized);
     navigateToLanguage(normalized);
     return;
   }
@@ -278,6 +336,7 @@ function applyLanguage(language, shouldNavigate = false) {
   applyTranslationSet(siteTranslations.pages[getPageKey()], normalized);
   syncLanguageLinks(normalized);
   syncSeoLinks(normalized);
+  document.documentElement.classList.remove("i18n-pending");
 }
 
 function initLanguageSwitcher() {
@@ -285,7 +344,7 @@ function initLanguageSwitcher() {
   switcher.className = "language-switch";
   switcher.setAttribute("aria-label", "Dil seçimi");
 
-  ["tr", "en"].forEach((language) => {
+  ["en", "tr"].forEach((language) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "language-option";

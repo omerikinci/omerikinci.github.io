@@ -38,7 +38,8 @@ değişiklikler Cloudflare üzerinden https://omerikinci.com adresinde yayınlan
 
 ## Otomatik olanlar
 
-- **Koyu tema:** Ziyaretçinin cihazı koyu moddaysa site de koyu açılır (`styles.css` başındaki renkler).
+- **Koyu tema:** Sağ üstteki ay/güneş düğmesiyle seçilir ve tarayıcıda hatırlanır. Seçim yapılmamışsa cihazın
+  açık/koyu ayarı izlenir (renkler `styles.css` başında).
 - **Sayfa başlığındaki etiketler:** Her sayfadaki `<!-- head-meta:start -->` … `<!-- head-meta:end -->` bloğunu
   `tools/build_en.py` yazar (sekme simgesi, link önizlemesi, Google için yapılandırılmış veri). Bu bloğu elle
   düzenlemeyin; başlık ve açıklamalar `translations.js` içindeki `title` / `description` alanlarından gelir.

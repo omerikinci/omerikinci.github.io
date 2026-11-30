@@ -123,6 +123,8 @@ def head_meta(key: str, lang: str, texts: dict) -> str:
         '<meta name="color-scheme" content="light dark">',
         '<meta name="theme-color" content="#f7f7f4" media="(prefers-color-scheme: light)">',
         '<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">',
+        # Ziyaretçinin seçtiği temayı sayfa çizilmeden önce uygular (beyaz/siyah yanıp sönmeyi önler).
+        '<script>try{var t=localStorage.getItem("site-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>',
         '<link rel="icon" href="/favicon.ico" sizes="32x32">',
         '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
         '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',

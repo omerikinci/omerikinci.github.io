@@ -15,9 +15,31 @@
   color-scheme: light;
 }
 
-/* Koyu tema: ziyaretçinin cihazı koyu moddaysa otomatik açılır. */
+/* Koyu tema. Ziyaretçi sağ üstteki düğmeyle seçtiyse <html data-theme="dark|light"> kullanılır;
+   seçim yoksa cihazın açık/koyu ayarı izlenir. İki bloktaki renkler aynı tutulmalı. */
+:root[data-theme="dark"] {
+  --bg: #121211;
+  --bg-soft: #1f1f1d;
+  --card: #191918;
+  --card-strong: #f2f2ee;
+  --line: #34342f;
+  --line-strong: #d9d9d2;
+  --text: #edede8;
+  --muted: #a6a69e;
+  --accent: #f2f2ee;
+  --accent-2: #c2c2ba;
+  --on-accent: #111111;
+  --grid-line: rgb(255 255 255 / 4%);
+  --switch-bg: rgb(25 25 24 / 92%);
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] .project-card[data-project-url]:hover {
+  box-shadow: 6px 6px 0 var(--line);
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #121211;
     --bg-soft: #1f1f1d;
     --card: #191918;
@@ -34,7 +56,7 @@
     color-scheme: dark;
   }
 
-  .project-card[data-project-url]:hover {
+  :root:not([data-theme="light"]) .project-card[data-project-url]:hover {
     box-shadow: 6px 6px 0 var(--line);
   }
 }
@@ -94,6 +116,30 @@ body {
 .language-option.is-active {
   background: var(--text);
   color: var(--on-accent);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2rem;
+  margin-left: 0.15rem;
+  border: 0;
+  border-left: 1px solid var(--line);
+  border-radius: 0 6px 6px 0;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--muted);
+}
+
+.theme-toggle svg {
+  width: 1.05rem;
+  height: 1.05rem;
 }
 
 .no-scroll .language-switch {

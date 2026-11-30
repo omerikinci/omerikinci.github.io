@@ -346,7 +346,7 @@ function applyLanguage(language, shouldNavigate = false) {
 function initLanguageSwitcher() {
   const switcher = document.createElement("nav");
   switcher.className = "language-switch";
-  switcher.setAttribute("aria-label", "Dil seçimi");
+  switcher.setAttribute("aria-label", getCurrentLanguage() === "en" ? "Language and theme" : "Dil ve tema seçimi");
 
   ["en", "tr"].forEach((language) => {
     const button = document.createElement("button");
@@ -361,5 +361,73 @@ function initLanguageSwitcher() {
   document.body.prepend(switcher);
 }
 
+const THEME_STORAGE_KEY = "site-theme";
+const THEME_COLORS = { light: "#f7f7f4", dark: "#121211" };
+const THEME_ICONS = {
+  // Açık temadayken ay (koyuya geç), koyu temadayken güneş (açığa geç) gösterilir.
+  moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+  sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+};
+const THEME_LABELS = {
+  tr: { dark: "Koyu temaya geç", light: "Açık temaya geç" },
+  en: { dark: "Switch to dark theme", light: "Switch to light theme" }
+};
+const systemDarkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+function getSavedTheme() {
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    return saved === "light" || saved === "dark" ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
+function getEffectiveTheme() {
+  return getSavedTheme() || (systemDarkQuery && systemDarkQuery.matches ? "dark" : "light");
+}
+
+function updateThemeToggle() {
+  const button = document.querySelector(".theme-toggle");
+  const theme = getEffectiveTheme();
+  const next = theme === "dark" ? "light" : "dark";
+  const language = getCurrentLanguage();
+  if (button) {
+    button.innerHTML = theme === "dark" ? THEME_ICONS.sun : THEME_ICONS.moon;
+    button.setAttribute("aria-label", THEME_LABELS[language][next]);
+    button.title = THEME_LABELS[language][next];
+  }
+  if (getSavedTheme()) {
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+      meta.setAttribute("content", THEME_COLORS[theme]);
+    });
+  }
+}
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch {
+    // Kaydedilemese de bu sayfada tema değişir.
+  }
+  updateThemeToggle();
+}
+
+function initThemeToggle() {
+  const switcher = document.querySelector(".language-switch");
+  if (!switcher) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "theme-toggle";
+  button.addEventListener("click", () => setTheme(getEffectiveTheme() === "dark" ? "light" : "dark"));
+  switcher.appendChild(button);
+  if (systemDarkQuery && systemDarkQuery.addEventListener) {
+    systemDarkQuery.addEventListener("change", updateThemeToggle);
+  }
+  updateThemeToggle();
+}
+
 initLanguageSwitcher();
+initThemeToggle();
 applyLanguage(getCurrentLanguage());

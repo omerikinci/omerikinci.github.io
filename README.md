@@ -25,6 +25,7 @@ değişiklikler Cloudflare üzerinden https://omerikinci.com adresinde yayınlan
 
 1. Türkçe sayfayı düzenleyin ya da `projects/` altına yeni sayfa ekleyin.
 2. Yeni metinlerin İngilizcesini `translations.js` içine ekleyin (sayfa adıyla aynı anahtar altında).
-3. İngilizce sayfaları yeniden üretin: `python3 tools/build_en.py`
+3. İngilizce sayfaları ve sürüm etiketlerini yeniden üretin: `python3 tools/build_en.py`
+   (`styles.css`, `translations.js` ya da `main.js` değiştiyse de çalıştırın; böylece ziyaretçiler önbellekteki eski dosyayı kullanmaz.)
 4. Yeni sayfa eklediyseniz `sitemap.xml` dosyasına da ekleyin.
 5. Değişiklikleri `main` dalına gönderin.

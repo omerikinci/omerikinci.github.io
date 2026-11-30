@@ -270,6 +270,10 @@ function withSiteLanguage(url, language) {
       ? `/en${withoutLanguagePrefix === "/" ? "/" : withoutLanguagePrefix}`
       : withoutLanguagePrefix;
     parsed.searchParams.delete("lang");
+    // Canlı sitede .html'li adresler uzantısız adrese yönlendiriliyor; bu fazladan adımı atla.
+    if (/(^|\.)omerikinci\.com$/.test(window.location.hostname)) {
+      parsed.pathname = parsed.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+    }
     return `${parsed.pathname}${parsed.search}${parsed.hash}`;
   } catch {
     return url;

@@ -187,7 +187,10 @@ def convert(html: str, depth_prefix: str) -> str:
     html = html.lstrip("﻿").replace("\r\n", "\n")
     html = html.replace('<html lang="tr">', '<html lang="en">', 1)
     html = REDIRECT_RE.sub("", html, count=1)
-    html = html.replace("<head>\n", "<head>\n" + PENDING, 1)
+    if '<meta charset="utf-8">\n' in html:
+        html = html.replace('<meta charset="utf-8">\n', '<meta charset="utf-8">\n' + PENDING, 1)
+    else:
+        html = html.replace("<head>\n", "<head>\n" + PENDING, 1)
     html = re.sub(
         r'((?:src|href|data-full)=")(' + re.escape(depth_prefix) + ")" + SHARED,
         lambda m: m.group(1) + "../" + m.group(2) + m.group(3),

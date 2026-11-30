@@ -14,6 +14,10 @@ değişiklikler Cloudflare üzerinden https://omerikinci.com adresinde yayınlan
 | `styles.css`, `main.js` | Görünüm ve galeri/lightbox davranışı |
 | `assets/images/projects/` | Büyük görseller; `assets/images/thumbs/` küçük önizlemeler |
 | `sitemap.xml` | Arama motorları için site haritası |
+| `robots.txt` | Arama motorlarına site haritasının yerini söyler |
+| `404.html` | Olmayan bir adrese gidildiğinde gösterilen sayfa |
+| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Tarayıcı sekmesi ve telefon ana ekranı simgesi |
+| `assets/images/og/` | Link paylaşınca çıkan önizleme görselleri (1200×630) |
 
 ## Dil
 
@@ -27,5 +31,14 @@ değişiklikler Cloudflare üzerinden https://omerikinci.com adresinde yayınlan
 2. Yeni metinlerin İngilizcesini `translations.js` içine ekleyin (sayfa adıyla aynı anahtar altında).
 3. İngilizce sayfaları ve sürüm etiketlerini yeniden üretin: `python3 tools/build_en.py`
    (`styles.css`, `translations.js` ya da `main.js` değiştiyse de çalıştırın; böylece ziyaretçiler önbellekteki eski dosyayı kullanmaz.)
-4. Yeni sayfa eklediyseniz `sitemap.xml` dosyasına da ekleyin.
+4. Yeni sayfa eklediyseniz `sitemap.xml` dosyasına da ekleyin. Paylaşım görseli istiyorsanız
+   `assets/images/og/` altına 1200×630 bir görsel koyup `tools/build_en.py` içindeki `OG_IMAGES` listesine ekleyin
+   (eklemezseniz ana sayfa kartı kullanılır).
 5. Değişiklikleri `main` dalına gönderin.
+
+## Otomatik olanlar
+
+- **Koyu tema:** Ziyaretçinin cihazı koyu moddaysa site de koyu açılır (`styles.css` başındaki renkler).
+- **Sayfa başlığındaki etiketler:** Her sayfadaki `<!-- head-meta:start -->` … `<!-- head-meta:end -->` bloğunu
+  `tools/build_en.py` yazar (sekme simgesi, link önizlemesi, Google için yapılandırılmış veri). Bu bloğu elle
+  düzenlemeyin; başlık ve açıklamalar `translations.js` içindeki `title` / `description` alanlarından gelir.

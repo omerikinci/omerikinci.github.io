@@ -275,6 +275,10 @@ const siteTranslations = {
       ],
       attrs: [
         { selector: ".gallery", attr: "aria-label", text: { tr: "ScopeRec görselleri", en: "ScopeRec images" } },
+        { selector: 'img[src$="/scoperec-canli-olcum-koyu.jpg"]', attr: "alt", text: { tr: "Canlı ölçüm ekranı, koyu tema: iki osiloskop kanalı ve üç seri port aynı grafikte (sanal cihaz verisi)", en: "Live measurement, dark theme: two scope channels and three serial ports on one graph (virtual device data)" } },
+        { selector: 'img[src$="/scoperec-canli-olcum-acik.jpg"]', attr: "alt", text: { tr: "Canlı ölçüm ekranı, açık tema: limit kontrolü ve olay listesi (sanal cihaz verisi)", en: "Live measurement, light theme: limit check and event list (virtual device data)" } },
+        { selector: 'img[src$="/scoperec-kayit-goruntuleyici.jpg"]', attr: "alt", text: { tr: "Kayıt görüntüleyici: kaydedilen CSV ve log dosyasının incelenmesi (sanal cihaz verisi)", en: "Recording viewer: reviewing a saved CSV and log file (virtual device data)" } },
+        { selector: 'img[src$="/scoperec-kayit-goruntuleyici-koyu.jpg"]', attr: "alt", text: { tr: "Kayıt görüntüleyici, koyu tema (sanal cihaz verisi)", en: "Recording viewer, dark theme (virtual device data)" } },
         { selector: 'img[src$="/scoperec-wordmark.png"]', attr: "alt", text: { tr: "ScopeRec logosu", en: "ScopeRec logo" } },
         { selector: 'img[src$="/scopeview-logo.png"]', attr: "alt", text: { tr: "ScopeView logosu", en: "ScopeView logo" } }
       ]
